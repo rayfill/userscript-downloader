@@ -19,19 +19,20 @@ export type LoadArgsType = ['text', ResponseTypeMap['text'], url: string, conten
 type ProgressHandlerType = (url: string, chunkSize: number, total?: number, complete?: boolean) => void;
 
 
-export interface HookHandlerType {
+export interface HookHandlerType<T = unknown> {
+  context: T;
   progress?: ProgressHandlerType;
   error?: (url: string, error: Error) => void;
   load?: (...args: LoadArgsType) => void;
 };
 
 let hooks: Array<HookHandlerType> = [];
-export function removeHook(hook: HookHandlerType) {
+export function removeHook<T>(hook: HookHandlerType<T>) {
   hooks = hooks.filter((registeredHook) => {
     return registeredHook !== hook;
   });
 }
-export function addHook(hook: HookHandlerType) {
+export function addHook<T>(hook: HookHandlerType<T>) {
   removeHook(hook);
   hooks.push(hook);
 }

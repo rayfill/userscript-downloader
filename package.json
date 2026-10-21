@@ -11,12 +11,18 @@
   "keywords": [],
   "type": "module",
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-regular-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@js-temporal/polyfill": "^0.5.1",
+    "@tailwindcss/postcss": "^4.3.3",
     "buffer": "^6.0.3",
     "content-disposition": "^3.0.0",
     "fflate": "^0.8.3",
     "file-saver": "^2.0.5",
     "idb": "^8.0.3",
+    "remix": "^3.0.0",
+    "tailwindcss": "^4.3.3",
     "zod": "^4.5.4"
   },
   "devDependencies": {
@@ -28,6 +34,7 @@
     "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "esbuild@0.27.2": true
   }
 }

@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { download } from './lib/download.js';
 import type { XHRResult } from './lib/xhr.js';
 import { createZipData, type ZipCallbackType } from './lib/zip.js';
+import { loadCss } from './lib/css-loader.js';
 
 function parse(postInfo: z.infer<typeof postInfoType>) {
   const { creatorId, updatedDatetime, title, coverImageUrl, type } = postInfo.body.post;
@@ -246,6 +247,7 @@ async function main() {
     hookXMLHttpRequest();
     startCollector();
     window.addEventListener('DOMContentLoaded', () => {
+      loadCss(window);
       const downloadFunc = () => {
         handle().then(() => {
           console.log('handle processed');
@@ -255,7 +257,8 @@ async function main() {
       };
       let directorySaveToggle = false;
       const queue = new AsyncQueue<[postId: string, data: unknown]>();
-      const dirHook: HookHandlerType = {
+      const dirHook: HookHandlerType<FileSystemDirectoryHandle | null> = {
+        context: null,
         async load(type, data, url, _contentType) {
           const matches = postInfoPattern.exec(url);
           if (type !== 'document' && matches !== null) {
@@ -286,6 +289,7 @@ async function main() {
               alert('directory handle is null');
               return;
             }
+            dirHook.context = handle;
             addHook(dirHook);
             queueSaveFunc(handle, abortController.signal);
             directorySaveToggle = true;
@@ -299,7 +303,7 @@ async function main() {
           console.error(e);
         }
       };
-      const args: Array<[(() => string) | string, HandlerType]> = [
+      const args: Array<[string, HandlerType]> = [
         ['download', downloadFunc],
       ];
       if (isLocal) {

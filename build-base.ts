@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Temporal } from '@js-temporal/polyfill';
+import { tailwindCssPlugin } from './build-plugin.js';
 
 export async function doBuild(doBuildOptions: DoBuildOptions) {
   const srcHeader = await readFile(doBuildOptions.headerPath, 'utf-8');
@@ -28,7 +29,8 @@ export async function doBuild(doBuildOptions: DoBuildOptions) {
     ],
     platform: 'browser',
     target: ['esnext'],
-    outdir: 'dist'
+    outdir: 'dist',
+    plugins: [tailwindCssPlugin()]
   };
 
   const outPath = join(options.outdir!, `localimport-${doBuildOptions.output}.js`);
@@ -108,10 +110,11 @@ export async function doWatch(doBuildOptions: DoBuildOptions) {
     ],
     platform: 'browser',
     target: ['esnext'],
-    outdir: 'dist'
+    outdir: 'dist',
+    plugins: [watchLogPlugin, tailwindCssPlugin()]
   };
 
-  const ctx = await context({ ...options, plugins: [watchLogPlugin] });
+  const ctx = await context(options);
   return await ctx.watch();
 }
 

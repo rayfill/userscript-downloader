@@ -2,7 +2,7 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    // "rootDir": "./src",
+    "rootDirs": [".", "./src"],
     // "outDir": "./dist",
 
     // Environment Settings
@@ -12,7 +12,7 @@
     //"types": [],
     // For nodejs:
     "lib": ["esnext", "dom"],
-    "types": ["node", "tampermonkey", "wicg-file-system-access"],
+    "types": ["node", "tampermonkey", "wicg-file-system-access", "@tailwindcss", "postcss"],
     // and npm install -D @types/node
 
     // Other Outputs
@@ -35,15 +35,19 @@
     // Recommended Options
     "strict": true,
     "jsx": "react-jsx",
+    "jsxImportSource": "remix/component",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
 
+    "esmoduleInterop": true,
+
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
     }
-  }
+  },
+  "exclude": ["node_modules"]
 }
