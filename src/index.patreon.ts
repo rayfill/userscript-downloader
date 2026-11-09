@@ -73,11 +73,20 @@ async function handle() {
         filename: file.filename ?? proxyFilename
       };
     }));
+
     const attachFiles = await Promise.all(parsed.attachments.map(async (attachment) => {
       const file = await download(attachment.link);
       return {
         data: file.data,
         filename: file.filename ?? attachment.filename
+      } as const;
+    }));
+
+    const contentImages = await Promise.all(parsed.contentImages.map(async (imageUrl, index) => {
+      const imgFile = await download(imageUrl.link);
+      return {
+        data: imgFile.data,
+        filename: imgFile.filename ?? `${index}.dat`
       } as const;
     }));
 
@@ -92,6 +101,7 @@ async function handle() {
       ...parsed,
       imageFiles,
       attachFiles,
+      contentImages
     };
     const zipFactory = async (zip: Zip) => {
       const html = new ZipDeflate('index.html');
@@ -105,6 +115,14 @@ async function handle() {
         }
         attachmentFile.push(new Uint8Array(0), true);
       }));
+      const contentImagesAppends = Promise.all(contents.contentImages.map(async (attach) => {
+        const contentImageFile = new ZipPassThrough(`content/images/${attach.filename}`);
+        zip.add(contentImageFile);
+        for await (const buffer of attach.data.stream()) {
+          contentImageFile.push(buffer, false);
+        }
+        contentImageFile.push(new Uint8Array(0), true);
+      }));
       const imageAppends = Promise.all(contents.imageFiles.map(async (image) => {
         const imageFile = new ZipPassThrough(`media/${image.filename}`);
         zip.add(imageFile);
@@ -114,7 +132,7 @@ async function handle() {
         imageFile.push(new Uint8Array(0), true);
       }));
 
-      await Promise.all([attachmentAppends, imageAppends]);
+      await Promise.all([attachmentAppends, contentImagesAppends, imageAppends]);
     };
 
     const zipChunks: Array<Blob> = [];

@@ -45,6 +45,9 @@ export function parser(window: Window) {
   // attachment files
   const attachments = Array.from(article.querySelectorAll('a[href^="https://www.patreon.com/file?"][data-tag="post-attachment-link"]')) as Array<HTMLAnchorElement>;
 
+  // content images
+  const contentImages = Array.from(content.querySelectorAll('img[src]')) as Array<HTMLImageElement>;
+
   return {
     postId: postId,
     postTime: postTime,
@@ -55,6 +58,11 @@ export function parser(window: Window) {
       return {
         link: attachment.href,
         filename: attachment.textContent,
+      } as const;
+    }),
+    contentImages: contentImages.map((img) => {
+      return {
+        link: img.src
       } as const;
     })
   } as const;
