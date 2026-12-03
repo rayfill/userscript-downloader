@@ -1,4 +1,5 @@
 import css from '@/styles.css';
+import { waitForDOMContentLoaded } from './wait-for-dom-content-loaded.js';
 
 export function loadCss(win: Window) {
   console.log('loadCss');
@@ -10,21 +11,7 @@ export function loadCss(win: Window) {
     win.document.head.appendChild(style);
   }
 
-  function addDelayed() {
-    console.log('addDelayed');
-    setTimeout(() => {
-      win.addEventListener('DOMContentLoaded', addCss, { once: true });
-    }, 5000);
-  }
-
-  console.log('readyState', win.document.readyState);
-  switch (win.document.readyState) {
-    case 'complete':
-      addCss();
-      break;
-    case 'loading':
-    case 'interactive':
-      addDelayed();
-      break;
-  }
+  waitForDOMContentLoaded().then(() => {
+    addCss();
+  });
 }

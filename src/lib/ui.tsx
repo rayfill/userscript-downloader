@@ -1,53 +1,35 @@
-import { createRoot, type Handle, on } from 'remix/component';
+import { Accordion } from '@/component/accordion.js';
+import { createRoot, type Handle, on, type RemixNode } from 'remix/component';
 
-export type UpdateNameFunc = (newName: string) => void;
-export type HandlerType = (handle: Handle<{}>, updateName: UpdateNameFunc) => void;
-export type HandleType = [string, HandlerType];
 
-interface Props {
-  handlers: Array<[buttonName: string, handler: HandlerType]>;
+export interface Id {
+  id: string;
+}
+export interface AreaProps {
+  handlers: Array<RemixNode>;
 };
-
-function Area(handle: Handle<Props>) {
-  const handlers = handle.props.handlers;
-  let opened = false;
-  const openClose: HandleType = ['open/close', (handle: Handle<{}>, _updateName: UpdateNameFunc) => {
-    opened = !opened;
-    handle.update();
-  }];
-  const handlerSets = [openClose, ...handlers].map(handler => ({
-    name: handler[0],
-    handlerFunc: handler[1],
-  } as const));
+function Area(handle: Handle<AreaProps>) {
 
   return () => {
-    const width = (opened ? 'w-[90vw] overflow-scroll' : 'w-[10vw] overflow-hidden whitespace-nowrap');
-    const className = `absolute z-[1000] ${width} bottom-[40px]`;
-    return <div id='fanbox-downloader' className={className}>
-             {handlerSets.map((handler, index) => {
-               const { name, handlerFunc } = handler;
-               return <button
-                        className='border-1 border-black rounded-lg !text-black !bg-[lightgray] !w-auto m-2 p-4'
-                        mix={[on('click', () => {
-                          handlerFunc(handle, (newName: string) => {
-                            handlerSets[index] = {
-                              name: newName,
-                              handlerFunc
-                            };
-                          });
-                        })]}
-               >{name}</button>;
-             })}
-           </div>;
+    const { handlers } = handle.props;
+    return (
+      <Accordion propName='toolbox' className='bg-gray-700'>
+        {handlers.map((handler) => {
+          return handler;
+        })}
+      </Accordion>
+    );
   };
 }
 
-export function drawInfoArea(...handles: Array<HandleType>) {
+
+export function drawInfoArea(...handles: Array<RemixNode>) {
 
   const draw = () => requestIdleCallback(() => {
+    console.log('draw');
     setTimeout(() => {
       const container = document.createElement('div');
-      container.className = 'fixed bottom-[4vh] z-[1000] p-4'
+      container.className = 'w-0 h-0';
       window.document.body.appendChild(container);
       const root = createRoot(container);
       root.render(<Area handlers={handles} />);

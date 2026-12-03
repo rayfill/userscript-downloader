@@ -16,7 +16,7 @@ async function main() {
       headerPath: 'headers/fanbox.headers.txt',
     },
     {
-      input: 'src/index.twitter.ts',
+      input: 'src/index.twitter.tsx',
       output: 'twitter.user',
       headerPath: 'headers/twitter.headers.txt',
     }

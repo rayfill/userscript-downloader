@@ -58,7 +58,7 @@ export const photoMediumType = baseMediumType.extend({
 export const videoMediumType = baseMediumType.extend({
   video_info: z.object({
     aspect_ratio: z.tuple([z.number().int().positive(), z.number().int().positive()]),
-    duration_millis: z.number().int().nonnegative(),
+    duration_millis: z.number().int().nonnegative().optional(),
     variants: z.array(z.union([z.object({
       content_type: z.literal('application/x-mpegURL'),
       url: z.string().pipe(z.url()),
@@ -86,11 +86,18 @@ export const entitiesType = z.object({
 export const extendedPhotoMediumType = photoMediumType.extend({
   type: z.literal('photo'),
 });
+export const extendedAnimatedGifMediumType = videoMediumType.extend({
+  type: z.literal('animated_gif'),
+});
 export const extendedVideoMediumType = videoMediumType.extend({
   type: z.literal('video'),
 });
 
-export const extendedMediumType = z.union([extendedPhotoMediumType, extendedVideoMediumType]);
+export const extendedMediumType = z.union([
+  extendedPhotoMediumType,
+  extendedAnimatedGifMediumType,
+  extendedVideoMediumType
+]);
 
 export const extendedEntitiesType = z.object({
   media: z.array(extendedMediumType)
@@ -119,7 +126,7 @@ export const legacyType = z.object({
 });
 
 export const tweetResultType = z.object({
-  __typename: z.literal('Tweet'),
+  __typename: z.union([z.literal('Tweet')]),
   core: coreType,
   legacy: legacyType,
   rest_id: z.string(),
@@ -134,6 +141,7 @@ export const tweetWithVisibilityTweetType = z.object({
   core: coreType,
   rest_id: z.string(),
   source: z.string().optional(), // user agent
+  legacy: legacyType,
   views: z.object({
     count: z.coerce.number().pipe(z.int().positive()),
     state: z.string(),

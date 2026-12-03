@@ -1,26 +1,33 @@
-import { faChevronCircleRight, faChevronCircleLeft } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@/lib/fa.js';
-import { type Handle, type RemixNode, css, on } from 'remix/component';
+import { FontAwesomeIcon } from './font-awesome-icon.js';
+import { type Handle, type RemixNode } from 'remix/component';
+import { faCircleDown } from '@fortawesome/free-solid-svg-icons';
 
-interface Args {
+interface Props {
   children: RemixNode;
-  initialOpened?: boolean;
+  propName: string;
+  defaultOpen?: boolean;
   className?: string;
-}
-export function Accordion(handle: Handle<Args>) {
-  const { initialOpened, className, children } = handle.props;
-  let isOpen = initialOpened;
-  let finalClassName = className === undefined ? 'flex justify-between' : `flex justify-between ${className}`;
+};
+
+export function Accordion(handle: Handle<Props>) {
+
+  const { children, propName, defaultOpen } = handle.props;
+
   return () => {
-    return <div className={`${finalClassName} ${isOpen ? 'translate-x-0' : '-translate-x-5/6'}`} mix={css({
-    })} >
-      {children}
-      <button mix={on('click', (_ev) => {
-        isOpen = !isOpen;
-        handle.update();
-      })} >
-        <FontAwesomeIcon icon={isOpen ? faChevronCircleLeft : faChevronCircleRight} />
-      </button>
-    </div>
-  };
+    const { className } = handle.props;
+    const basicClasses = ['fixed', 'top-0', 'right-0', 'w-auto', 'cursor-pointer', 'select-none'];
+    return (
+      <div className={(className === undefined ? basicClasses : [...basicClasses, className]).join(' ')} >
+        <details className='group border rounded-lg p-1' open={defaultOpen ?? false} >
+        <summary class='flex justify-between item-center cursor-pointer font-medium'>
+            <span className='px-2 px-2 m-2'>{propName}</span>
+          <FontAwesomeIcon height='2em' width='2em' className='transition-transform duration-300 group-open:rotate-180' icon={faCircleDown} />
+        </summary>
+        <div className='mt-3 txt-gray-600 flex flex-col'>
+          {children}
+        </div>
+        </details>
+      </div>
+    );
+  }
 }

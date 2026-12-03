@@ -88,6 +88,10 @@ async function main() {
     }
 
   } catch (e) {
+    if (e !== null && typeof e === 'object' && 'message' in e && typeof e.message === 'string') {
+      console.log('here');
+      console.error(e.message);
+    }
     console.error(e);
   }
   console.log('finish');
