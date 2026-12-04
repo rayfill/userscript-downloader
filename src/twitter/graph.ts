@@ -96,7 +96,6 @@ const hook: HookHandlerType<FileSystemDirectoryHandle | null> = {
         const tweetResults = parsed.data.bookmark_timeline_v2.timeline.instructions.map((inst) => {
           return inst.entries.map((entry) => {
 
-            console.log(JSON.stringify(entry.content));
             if (entry.content.__typename === 'TimelineTimelineItem') {
               return entry.content.itemContent.tweet_results.result;
             } else {

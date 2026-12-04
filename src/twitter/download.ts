@@ -16,9 +16,10 @@ const alreadySavedType = z.record(z.string(), z.literal([true]));
 const alreadySaved = new StorageHelper(alreadySavedType, 'alreadySaved', localStorage, 60 * 1000);
 
 function urlToExtension(url: string): string | undefined {
-  if (url.endsWith('.jpg')) {
+  const u = new URL(url);
+  if (u.pathname.endsWith('.jpg')) {
     return 'jpg';
-  } else if (url.endsWith('.png')) {
+  } else if (u.pathname.endsWith('.png')) {
     return 'png';
   }
   return undefined;
@@ -65,7 +66,7 @@ export async function archiveTweet(tweetInfo: z.infer<typeof tweetResultType> | 
           const imageUrl = medium.media_url_https;
           return {
             type: 'photo',
-            url: imageUrl,
+            url: `${imageUrl}?name=orig`,
           } as const;
         }
       });

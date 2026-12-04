@@ -9,7 +9,13 @@ import { sanitize } from '@/lib/sanitizer.js';
 export function SaveBookmarkTweet(handle: Handle<{}>) {
   let isSaving = false;
 
-  const saveFunc = async () => {
+  let abortController = new AbortController();
+  const saveFunc = async (doSaving: boolean) => {
+    if (!doSaving) {
+      console.log('cancel');
+      abortController.abort();
+      return;
+    }
     try {
       const dir = await openDirectory();
       if (dir === null) {
@@ -17,6 +23,11 @@ export function SaveBookmarkTweet(handle: Handle<{}>) {
         return;
       }
       for await (const tweetData of getLoadedBookmarkArticlesIterator()) {
+        if (abortController.signal.aborted) {
+          console.log('abort bookmark saving');
+          abortController = new AbortController();
+          break;
+        }
         if (isSaved(tweetData)) {
           continue;
         }
@@ -38,21 +49,32 @@ export function SaveBookmarkTweet(handle: Handle<{}>) {
         }
       }
     } catch (e) {
-      console.error(e);
+      const message = e !== null && typeof e === 'object' && 'message' in e && typeof e.message === 'string' ? e.message : null;
+      if (message !== null) {
+        alert(message);
+        console.error(message);
+      } else {
+        console.error(e);
+      }
+      throw e;
     }
   }
 
   return () => {
     return (
-      <button mix={on('click', () => {
+      <button
+        className='border-white border-1 rounded-lg p-1 m-1'
+        mix={on('click', () => {
         isSaving = !isSaving;
 
         handle.update();
-        saveFunc().then(() => {
+        saveFunc(isSaving).then(() => {
           isSaving = false;
           handle.update();
         });
-      })} >{isSaving ? 'saving...' : 'save'}</button>
+        })} >
+        <div className='w-full text-white text-center'>{isSaving ? 'bookmarks saving...' : 'bookmarks save'}</div>
+      </button>
     );
   };
 }

@@ -1,12 +1,14 @@
 import { mutation } from '@/lib/mutation-observer.js';
 
+
+
 export function articleExtractor(node: Node): Array<HTMLElement> {
   const result: Array<HTMLElement> = [];
   if (node instanceof HTMLElement) {
     if (node.tagName.toLowerCase() === 'article') {
       result.push(node);
     }
-    const articles = Array.from(node.querySelectorAll('article'));
+    const articles = Array.from(node.querySelectorAll('article[data-testid="tweet"]')) as Array<HTMLElement>;
     result.push(...articles);
   }
 

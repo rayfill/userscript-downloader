@@ -50,7 +50,11 @@ export function GraphSave(handle: Handle<{}>) {
     handle.update();
   }
   return () => {
-    const label = playing ? 'graph saving' : 'graph save';
-    return <button mix={on('click', toggle)} >{label}</button>
+    const label = playing ? 'graphql saving' : 'graphql save';
+    return <button
+      className='border-white border-1 rounded-lg p-1 m-1'
+      mix={on('click', toggle)}>
+      <div className='w-full text-white text-center'>{label}</div>
+    </button>
   }
 }

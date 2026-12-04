@@ -1,6 +1,6 @@
 import { hookXMLHttpRequest, addHook, type HookHandlerType, removeHook, toJson, type LoadArgsType } from './lib/hooks.js';
 import { startCollector, getPostInfo, getPostId, postInfoPattern } from './fanbox/collector.js';
-import { drawInfoArea, type HandlerType } from './lib/ui.js';
+import { drawInfoArea } from '@/component/ui.js';
 import { postInfoType, postArticleBodyType, fileMapType, imageMapType, postImageBodyType, postFileBodyType } from './fanbox/types.js';
 import { htmlWrapper } from './lib/html-wapper.js';
 import { openDirectory } from './lib/save-on-directory.js';
@@ -64,7 +64,6 @@ async function loadImageMap(imageMap: z.infer<typeof imageMapType>) {
   }, {} as Record<string, ImageValueType>);
 }
 
-type RecordValue<T> = T extends Record<any, infer U> ? U : never;
 
 function createFilePath(file: FileValueType): string {
   return `files/${file.id}.${file.extension}`;

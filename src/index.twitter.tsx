@@ -1,5 +1,5 @@
 import { hookXMLHttpRequest } from './lib/hooks.js';
-import { drawInfoArea } from './lib/ui.js';
+import { drawInfoArea } from '@/component/ui.js';
 import { waitForDOMContentLoaded } from '@/lib/wait-for-dom-content-loaded.js';
 import { loadCss } from './lib/css-loader.js';
 import { setupTweetCache } from '@/twitter/graph.js';
@@ -10,9 +10,9 @@ import { mutatedArticleCacheHandler } from './twitter/articles.js';
 async function main() {
   try {
     setupTweetCache();
+    mutatedArticleCacheHandler();
     waitForDOMContentLoaded().then((isCompleted) => {
       console.log(`DOMContentLoaded is Completed?: ${isCompleted}`);
-      mutatedArticleCacheHandler();
       loadCss(window);
     });
 

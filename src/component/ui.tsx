@@ -1,5 +1,7 @@
 import { Accordion } from '@/component/accordion.js';
-import { createRoot, type Handle, on, type RemixNode } from 'remix/component';
+import { waitForDOMContentLoaded } from '@/lib/wait-for-dom-content-loaded.js';
+import { type Handle, type RemixNode } from 'remix/component';
+import { portal } from '@/component/portal.js';
 
 
 export interface Id {
@@ -25,24 +27,17 @@ function Area(handle: Handle<AreaProps>) {
 
 export function drawInfoArea(...handles: Array<RemixNode>) {
 
-  const draw = () => requestIdleCallback(() => {
+  const draw = () => {
     console.log('draw');
     setTimeout(() => {
       const container = document.createElement('div');
       container.className = 'w-0 h-0';
       window.document.body.appendChild(container);
-      const root = createRoot(container);
-      root.render(<Area handlers={handles} />);
+      portal(container, <Area handlers={handles} />);
     }, 2000);
-  });
+  };
 
-  if (document.readyState === 'complete') {
-    console.log('immediate drawing');
+  waitForDOMContentLoaded(5000).then(() => {
     draw();
-  } else {
-    document.addEventListener('DOMContentLoaded', () => {
-      console.log('wait for DOMContentLoaded');
-      draw();
-    });
-  }
+  });
 }

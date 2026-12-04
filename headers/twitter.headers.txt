@@ -8,6 +8,7 @@
 // @match        https://x.com/*
 // @connect      x.com
 // @connect      pbs.twimg.com
+// @connect      video.twimg.com
 // @run-at       document-start
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow

@@ -11,7 +11,7 @@ async function main() {
       headerPath: 'headers/patreon.headers.txt',
     },
     {
-      input: 'src/index.fanbox.ts',
+      input: 'src/index.fanbox.tsx',
       output: 'fanbox.user',
       headerPath: 'headers/fanbox.headers.txt',
     },
