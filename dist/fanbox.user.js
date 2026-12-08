@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pixiv Fanbox downloader
 // @namespace    https://pixiv.fanbox.net/
-// @version      20261208.164449
+// @version      20261208.185219
 // @description  pixiv fanbox article downloader
 // @downloadURL  https://github.com/rayfill/userscript-downloader/raw/refs/heads/main/dist/fanbox.user.js
 // @author       rayfill
@@ -1452,6 +1452,9 @@ ${zr(o,2)}
   .h-2 {
     height: calc(var(--spacing) * 2);
   }
+  .min-h-full {
+    min-height: 100%;
+  }
   .w-0 {
     width: 0px;
   }
@@ -1527,6 +1530,12 @@ ${zr(o,2)}
   .flex-col {
     flex-direction: column;
   }
+  .items-center {
+    align-items: center;
+  }
+  .items-stretch {
+    align-items: stretch;
+  }
   .justify-between {
     justify-content: space-between;
   }
@@ -1558,6 +1567,9 @@ ${zr(o,2)}
   }
   .bg-gray-700 {
     background-color: var(--color-gray-700);
+  }
+  .fill-\\[rgb\\(113\\,118\\,123\\)\\] {
+    fill: rgb(113,118,123);
   }
   .fill-current {
     fill: currentcolor;

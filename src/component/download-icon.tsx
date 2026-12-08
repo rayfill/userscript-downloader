@@ -8,11 +8,11 @@ interface Props {
 export function DownloadIcon(handle: Handle<Props>) {
 
   return () => {
-    return <div>
-      <button mix={on('click', () => {
+    return <div className='flex min-h-full'>
+      <button className='items-stretch' mix={on('click', () => {
         handle.props.onClick();
       })} >
-        <FontAwesomeIcon className='fill-current' width='1em' height='1em' icon={faDownload} />
+        <FontAwesomeIcon className='fill-[rgb(113,118,123)]' width='1em' height='1em' icon={faDownload} />
       </button>
     </div>;
   };
