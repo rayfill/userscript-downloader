@@ -12,7 +12,7 @@ export function DownloadIcon(handle: Handle<Props>) {
       <button mix={on('click', () => {
         handle.props.onClick();
       })} >
-        <FontAwesomeIcon width='1em' height='1em' icon={faDownload} />
+        <FontAwesomeIcon className='fill-current' width='1em' height='1em' icon={faDownload} />
       </button>
     </div>;
   };

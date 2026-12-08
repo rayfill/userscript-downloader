@@ -1,5 +1,5 @@
 import { type Handle, on } from 'remix/component';
-import { getLoadedBookmarkArticlesIterator, deleteArticle, setSave, isSaved } from './articles.js';
+import { getLoadedArticlesIterator, deleteArticle, setSave, isSaved } from './articles.js';
 import { savefile } from '@/lib/save-file.js';
 import { openDirectory } from '@/lib/save-on-directory.js';
 import { archiveTweet } from '@/twitter/download.js';
@@ -22,7 +22,7 @@ export function SaveBookmarkTweet(handle: Handle<{}>) {
         alert('does not picked directory');
         return;
       }
-      for await (const tweetData of getLoadedBookmarkArticlesIterator()) {
+      for await (const tweetData of getLoadedArticlesIterator()) {
         if (abortController.signal.aborted) {
           console.log('abort bookmark saving');
           abortController = new AbortController();

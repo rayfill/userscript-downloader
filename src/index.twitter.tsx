@@ -6,6 +6,7 @@ import { setupTweetCache } from '@/twitter/graph.js';
 import { SaveBookmarkTweet } from '@/twitter/bookmark-save.js';
 import { GraphSave } from '@/twitter/save-graph.js';
 import { mutatedArticleCacheHandler } from './twitter/articles.js';
+import { enableArticleDownload } from './twitter/article-download.js';
 
 async function main() {
   try {
@@ -14,6 +15,7 @@ async function main() {
     waitForDOMContentLoaded().then((isCompleted) => {
       console.log(`DOMContentLoaded is Completed?: ${isCompleted}`);
       loadCss(window);
+      enableArticleDownload();
     });
 
     hookXMLHttpRequest();

@@ -29,15 +29,13 @@ export function drawInfoArea(...handles: Array<RemixNode>) {
 
   const draw = () => {
     console.log('draw');
-    setTimeout(() => {
-      const container = document.createElement('div');
-      container.className = 'w-0 h-0';
-      window.document.body.appendChild(container);
-      portal(container, <Area handlers={handles} />);
-    }, 2000);
+    const container = document.createElement('div');
+    container.className = 'w-0 h-0';
+    window.document.body.appendChild(container);
+    portal(container, <Area handlers={handles} />);
   };
 
-  waitForDOMContentLoaded(5000).then(() => {
+  waitForDOMContentLoaded(2000).then(() => {
     draw();
   });
 }

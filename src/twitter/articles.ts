@@ -77,7 +77,7 @@ export function deleteArticle(data: TweetData): boolean {
   return false;
 }
 
-export async function* getLoadedBookmarkArticlesIterator() {
+export async function* getLoadedArticlesIterator() {
   const alreadyDisplayed = getDisplayedArticles();
   const iterable = mutation(document.documentElement, {
     addNode: true,

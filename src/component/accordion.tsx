@@ -15,13 +15,14 @@ export function Accordion(handle: Handle<Props>) {
 
   return () => {
     const { className } = handle.props;
-    const basicClasses = ['fixed', 'top-0', 'right-0', 'w-auto', 'cursor-pointer', 'select-none'];
+    const basicClasses = ['fixed', 'top-0', 'right-0', 'w-56', 'cursor-pointer', 'select-none'];
     return (
       <div className={(className === undefined ? basicClasses : [...basicClasses, className]).join(' ')} >
         <details className='group border rounded-lg p-1 bg-gray' open={defaultOpen ?? false} >
           <summary class='flex justify-between item-center cursor-pointer font-medium'>
-            <span className='px-2 px-2 m-2'>{propName}</span>
-            <FontAwesomeIcon height='2em' width='2em' className='transition-transform duration-300 group-open:rotate-180' icon={faCircleDown} />
+            <div className='whitespace-nowrap px-2 w-auto'>
+                <FontAwesomeIcon height='1em' width='1em' className='inline transition-transform duration-300 group-open:rotate-180' icon={faCircleDown} />{propName}
+            </div>
           </summary>
           <div className='mt-3 txt-gray-600 flex flex-col'>
             {children}
