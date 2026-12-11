@@ -14,7 +14,7 @@ async function main() {
     mutatedArticleCacheHandler();
     waitForDOMContentLoaded().then((isCompleted) => {
       console.log(`DOMContentLoaded is Completed?: ${isCompleted}`);
-      loadCss(window);
+      //loadCss(window);
       enableArticleDownload();
     });
 

@@ -30,18 +30,20 @@ type GetOptions<T extends object | undefined> = {
   nocache?: boolean;
   timeout?: number;
   progressHandler?: FetchProgressHandlerType<T>;
+  signal: AbortSignal | undefined;
 };
 export function get<T extends object>(url: string, {
   context = undefined,
   anonymous = false,
   nocache = false,
   timeout = 5 * 60 * 1000,
-  progressHandler
+  progressHandler,
+  signal = undefined
 }: GetOptions<T>) {
 
   return new Promise<XHRResult>((resolve, reject) => {
     let previous = 0;
-    GM_xmlhttpRequest({
+    const handler = GM_xmlhttpRequest({
       url,
       anonymous: anonymous,
       redirect: 'follow',
@@ -95,5 +97,10 @@ export function get<T extends object>(url: string, {
         }
       }
     });
+    if (signal !== undefined) {
+      signal.addEventListener('abort', () => {
+        handler.abort();
+      });
+    }
   });
 }

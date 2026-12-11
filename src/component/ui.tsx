@@ -15,7 +15,7 @@ function Area(handle: Handle<AreaProps>) {
   return () => {
     const { handlers } = handle.props;
     return (
-      <Accordion propName='toolbox' className='bg-gray-700'>
+      <Accordion propName='toolbox' className='bg-gray rounded-lg'>
         {handlers.map((handler) => {
           return handler;
         })}
