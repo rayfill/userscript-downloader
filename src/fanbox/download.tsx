@@ -34,8 +34,10 @@ export async function handleDownload(abortSignal: AbortSignal) {
   const username = parsed.user.name;
   const userId = parsed.user.userId;
   const title = parsed.title;
-  const url = `https://www.fanbox.cc/@${creatorId}/posts/${articleId}`;
-  const zipFilename = `${userId}_${articleId}_${username}_${title}.zip`;
+  const updateTimestamp = parsed.updated.getTime();
+
+  const url = `https://${creatorId}.fanbox.cc/posts/${articleId}`;
+  const zipFilename = `${userId}_${articleId}_${updateTimestamp}_${username}_${title}.zip`;
   const data = await f();
   if (abortSignal.aborted) {
     throw new Error('user cancel');

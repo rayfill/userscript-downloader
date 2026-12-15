@@ -33,8 +33,8 @@ async function toJson(source: string | object | ArrayBuffer | Blob): Promise<obj
 
 const hook: HookHandlerType<FileSystemDirectoryHandle | null> = {
   context: null,
-  async load(type, data, url, _contentType) {
-    if (type === 'document' || data instanceof Document) {
+  async load(type, data, method, url, _contentType) {
+    if (method.toLowerCase() !== 'get' || type === 'document' || data instanceof Document) {
       return;
     }
 

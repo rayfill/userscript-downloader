@@ -1,13 +1,10 @@
-import { hookXMLHttpRequest, addHook, type HookHandlerType, removeHook, toJson, type LoadArgsType } from '@/lib/hooks.js';
-import { startCollector, postInfoPattern } from '@/fanbox/collector.js';
+import { hookXMLHttpRequest } from '@/lib/hooks.js';
+import { startCollector } from '@/fanbox/collector.js';
 import { drawInfoArea } from '@/component/ui.js';
-import { openDirectory } from '@/lib/save-on-directory.js';
-import { AsyncQueue } from '@/lib/async-queue.js';
 import { Download } from '@/fanbox/download.js';
 import { waitForDOMContentLoaded } from '@/lib/wait-for-dom-content-loaded.js';
 
 async function main() {
-  const isLocal = GM_info.script.name.endsWith('(local)');
 
   try {
     hookXMLHttpRequest();

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Patreon downloader
 // @namespace    https://patreon.com/
-// @version      20261211.173740
+// @version      20261215.155347
 // @downloadURL  https://github.com/rayfill/userscript-downloader/raw/refs/heads/main/dist/patreon.user.js
 // @description  patreon downloader
 // @author       rayfill

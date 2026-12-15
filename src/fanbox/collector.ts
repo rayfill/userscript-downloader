@@ -2,7 +2,8 @@ import { addHook, removeHook, type HookHandlerType } from '../lib/hooks.js';
 import { postInfoType } from './types.js';
 import { z } from 'zod';
 
-const fanboxUrlPattern = /^https:\/\/www\.fanbox\.cc\/[^/]+\/posts\/(?<postId>[0-9]+)$/;
+const fanboxUrlPattern = /^https:\/\/[^.]+\.fanbox\.cc\/(?:[^/]+\/)?posts\/(?<postId>[0-9]+)$/;
+
 export function getPostId(url: string) {
   const matches = fanboxUrlPattern.exec(url);
   if (matches === null) {
@@ -11,7 +12,7 @@ export function getPostId(url: string) {
   return matches.groups!.postId!;
 }
 
-export const postInfoPattern = /^https:\/\/api\.fanbox\.cc\/post\.info\?postId=(?<postId>[0-9]+)$/;
+export const postInfoPattern = /^https:\/\/api\.fanbox\.cc\/post\.info\?postId=(?<postId>[0-9]+)(?:\?.*)?$/;
 
 type ResponseType = 'text' | 'json' | 'arraybuffer' | 'blob';
 type ResponseDataTypeMap = {
@@ -67,10 +68,10 @@ async function postInfoHandler<T extends ResponseType>(type: T, data: ResponseDa
 }
 
 const hook: HookHandlerType = {
-  load(type, data, url, contentType) {
+  context: null,
+  load(type, data, _method, url, contentType) {
     if (type !== 'document' && contentType !== null) {
       postInfoHandler(type, data, url, contentType).catch((e) => {
-        debugger;
         console.error(e);
       });
     }

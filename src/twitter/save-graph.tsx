@@ -7,8 +7,8 @@ import { bookmarksUrl, hooksHomeTimelineUrl, tweetDetailUrl } from './url.js';
 
 export const hook: HookHandlerType<FileSystemDirectoryHandle | null> = {
   context: null,
-  async load(type, data, url, _contentType) {
-    if (type === 'document' || this.context === null) {
+  async load(type, data, method, url, _contentType) {
+    if (method.toLowerCase() !== 'get' || type === 'document' || this.context === null) {
       return;
     }
     try {

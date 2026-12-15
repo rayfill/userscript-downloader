@@ -28,7 +28,6 @@ function Area(handle: Handle<AreaProps>) {
 export function drawInfoArea(...handles: Array<RemixNode>) {
 
   const draw = () => {
-    console.log('draw');
     const container = document.createElement('div');
     container.className = 'w-0 h-0';
     window.document.body.appendChild(container);

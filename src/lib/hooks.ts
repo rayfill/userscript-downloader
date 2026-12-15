@@ -10,14 +10,13 @@ interface ResponseTypeMap {
   document: Document;
   json: object;
 };
-export type LoadArgsType = ['text', ResponseTypeMap['text'], url: string, contentType: string | null] |
-['arraybuffer', ResponseTypeMap['arraybuffer'], url: string, contentType: string | null] |
-['blob', ResponseTypeMap['blob'], url: string, cnotentType: string | null] |
-['document', ResponseTypeMap['document'], url: string, contentType: string | null] |
-['json', ResponseTypeMap['json'], url: string, contentType: string | null];
+export type LoadArgsType = ['text', ResponseTypeMap['text'], method: string, url: string, contentType: string | null] |
+['arraybuffer', ResponseTypeMap['arraybuffer'], method: string, url: string, contentType: string | null] |
+['blob', ResponseTypeMap['blob'], method: string, url: string, cnotentType: string | null] |
+['document', ResponseTypeMap['document'], method: string, url: string, contentType: string | null] |
+['json', ResponseTypeMap['json'], method: string, url: string, contentType: string | null];
 
 type ProgressHandlerType = (url: string, chunkSize: number, total?: number, complete?: boolean) => void;
-
 
 export interface HookHandlerType<T = unknown> {
   context: T;
@@ -72,8 +71,29 @@ export function hookXMLHttpRequest() {
 
   unsafeWindow.XMLHttpRequest = new Proxy(XMLHttpRequest, {
     construct(self, args, newTarget) {
-      const xhr = Reflect.construct(self, args, newTarget) as XMLHttpRequest;
+      let saveMethod = '';
+      const xhr = new Proxy(Reflect.construct(self, args, newTarget) as XMLHttpRequest, {
+        get(target, prop, _receiver) {
+          if (typeof prop === 'string' && prop === 'open') {
+            return function (...args: Parameters<typeof xhr.open>) {
+              const func = Reflect.get(target, prop).bind(target);
+              if (args.length > 1 && typeof args[0] === 'string') {
+                saveMethod = args[0];
+              }
+              return func.apply(xhr, args);
+            }
+          }
 
+          const result = Reflect.get(target, prop);
+          if (result instanceof Function) {
+            return result.bind(target);
+          }
+          return result;
+        },
+        set(target, p, newValue, _receiver) {
+          return Reflect.set(target, p, newValue);
+        }
+      });
       xhr.addEventListener('error', () => {
         hooks.forEach((hook) => {
           if (hook.error !== undefined) {
@@ -109,15 +129,11 @@ export function hookXMLHttpRequest() {
 
         hooks.forEach((hook) => {
           if (hook.load !== undefined) {
-            hook.load(type, data, url, contentType);
+            hook.load(type, data, saveMethod, url, contentType);
           }
         });
       });
 
-      const originalSend = xhr.send;
-      xhr.send = (...init) => {
-        return originalSend.apply(xhr, init);
-      };
       return xhr;
     }
   });

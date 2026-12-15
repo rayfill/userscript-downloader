@@ -63,7 +63,7 @@ export function SaveBookmarkTweet(handle: Handle<{}>) {
   return () => {
     return (
       <button
-        className='border-white border-1 rounded-lg p-1 m-1'
+        className='border-white border-1 rounded-lg p-2 m-2 w-4/5'
         mix={on('click', () => {
         isSaving = !isSaving;
 
