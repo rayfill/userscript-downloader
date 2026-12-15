@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pixiv Fanbox downloader
 // @namespace    https://pixiv.fanbox.net/
-// @version      20261215.155347
+// @version      20261215.163310
 // @description  pixiv fanbox article downloader
 // @downloadURL  https://github.com/rayfill/userscript-downloader/raw/refs/heads/main/dist/fanbox.user.js
 // @author       rayfill

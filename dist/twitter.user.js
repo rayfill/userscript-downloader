@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitter downloader
 // @namespace    https://twitter.com/
-// @version      20261215.155347
+// @version      20261215.163310
 // @description  twitter tweet downloader
 // @downloadURL  https://github.com/rayfill/userscript-downloader/raw/refs/heads/main/dist/twitter.user.js
 // @author       rayfill
